@@ -1,25 +1,25 @@
+import streamlit as st
+import string, secrets
 
-import os
-from flask import Flask, render_template
+st.set_page_config(page_title="Password Generator", page_icon="🔐")
 
-app = Flask(__name__)
+st.title("🔐 Password Generator")
 
-@app.route("/")
-def index():
-    return render_template("index.html")
+length = st.slider("Length", min_value=6, max_value=64, value=16)
+use_upper = st.checkbox("Include UPPERCASE", True)
+use_lower = st.checkbox("Include lowercase", True)
+use_digits = st.checkbox("Include digits 0-9", True)
+use_symbols = st.checkbox("Include symbols", True)
 
-@app.route("/projects")
-def projects():
-    return render_template("projects.html")
+alphabet = ""
+if use_upper: alphabet += string.ascii_uppercase
+if use_lower: alphabet += string.ascii_lowercase
+if use_digits: alphabet += string.digits
+if use_symbols: alphabet += "!@#$%^&*()-_=+[]{};:,.?/"
 
-@app.route("/apps")
-def apps():
-    return render_template("apps.html")
-
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 5001))
-    app.run(host="0.0.0.0", port=port)
-
-
-
-
+if not alphabet:
+    st.error("Select at least one character set.")
+else:
+    if st.button("Generate"):
+        pwd = "".join(secrets.choice(alphabet) for _ in range(length))
+        st.code(pwd)
