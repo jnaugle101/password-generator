@@ -12,6 +12,11 @@ import random
 import string
 
 def generate_password():
+    print("🎮 Welcome to the Password Generator!\n")
+    print("📋 Rules & Tips:")
+    print("1. Select or Deselect the Options Below")
+    print("2. Each Password Generated is Random.\n")
+
     length = int(input("How long would you like your password to be?: ").strip())
     include_uppercase = input("Would you like to include uppercase letters? (y/n) ").strip().lower()
     include_special = input("Would you like to include special characters? (y/n) ").strip().lower()
