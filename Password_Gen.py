@@ -55,3 +55,6 @@ def generate_password():
 
 password = generate_password()
 print(password)
+
+if __name__ == "__main__":
+    generate_password()
